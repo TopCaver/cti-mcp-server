@@ -1,0 +1,65 @@
+# CTI MCP Server
+
+CTI MCP Server 是一个为威胁情报 Agent 封装与暴露多种工具的轻量级 MCP（Message/Tool Call Protocol）服务框架，方便自动化研判、证据查询与集中化集成。
+
+**主要特点**
+
+- 轻量：使用 `fastmcp` 封装工具为可远程调用的 MCP 方法。
+- 面向威胁情报：内置常用 IoC 查询、事件回溯与基础 IP 丰富化。
+- 可与 OpenAI 等大模型结合，允许模型在研判时调用 MCP 工具获取证据。
+- 易于本地调试与部署，提供 CLI（Typer）支持。
+
+**快速开始**
+
+先准备好 Python（项目要求 Python >= 3.14）并创建虚拟环境：
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+启动 MCP SSE 服务（默认 127.0.0.1:8000，路径 /mcp）：
+
+```bash
+uv run cti-mcp-server start
+# 或
+python -m cti_mcp_server.server start
+```
+
+本地验证 Agent 示例（连接本地 MCP 服务）：
+
+```bash
+cti-agent local 8.8.8.8
+```
+
+使用 OpenAI 回答接口让模型调用 MCP 工具（需可被 OpenAI 访问的 `server_url` 和设置好 `OPENAI_API_KEY`）：
+
+```bash
+OPENAI_API_KEY=your_key_here cti-agent openai 8.8.8.8 https://your-public-server/mcp
+```
+
+**内置 MCP 工具（示例）**
+
+- `ioc_type(ioc: str) -> str`：检测 IoC 类型（IP / domain）。
+- `local_summary(ioc: str) -> dict`：从本地情报库返回结构化摘要（verdict、tags、first_seen 等）。
+- `local_events(ioc: str, limit: int=20) -> dict`：返回最近观测事件（用于证据列表）。
+- `ip_basic(ip: str) -> dict`：离线的 IP 基础丰富化（私有/公网判定、地理/ASN 占位信息）。
+
+**开发与测试**
+
+- 运行测试：`pytest`
+- 代码格式检查：`ruff .`
+- 依赖管理与打包基于 `pyproject.toml`。
+
+**贡献**
+
+欢迎提交 issue 与 PR。请在 PR 中描述问题与修改目的，保持提交、测试覆盖与简单的说明。
+
+**许可证**
+
+请查看仓库中的 `LICENSE` 文件（若无则另行协商）。
+
+---
+感谢使用 CTI MCP Server，若需帮助可在仓库中提 issue。
+)

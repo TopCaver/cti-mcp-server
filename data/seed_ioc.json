@@ -1,0 +1,36 @@
+{
+  "ioc": {
+    "185.251.89.109": {
+      "verdict": "malicious",
+      "confidence": 0.92,
+      "tags": ["c2", "botnet"],
+      "first_seen": "2025-10-02T08:11:00Z",
+      "last_seen": "2025-12-01T03:21:00Z",
+      "hits": 37,
+      "source": "local_seed"
+    },
+    "example-bad-domain.com": {
+      "verdict": "suspicious",
+      "confidence": 0.63,
+      "tags": ["phishing", "newly-registered"],
+      "first_seen": "2025-12-05T12:00:00Z",
+      "last_seen": "2025-12-08T09:20:00Z",
+      "hits": 6,
+      "source": "local_seed"
+    }
+  },
+  "events": {
+    "185.251.89.109": [
+      {
+        "time": "2025-12-01T03:21:00Z",
+        "event": "seen_in_ids",
+        "detail": "Triggered IDS signature: C2 beacon pattern"
+      },
+      {
+        "time": "2025-11-16T10:02:00Z",
+        "event": "sinkhole",
+        "detail": "Observed in sinkhole traffic"
+      }
+    ]
+  }
+}
