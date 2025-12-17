@@ -6,6 +6,9 @@ from rich import print as rprint
 from fastmcp import Client
 from openai import OpenAI
 
+from dotenv import load_dotenv
+load_dotenv()
+
 app = typer.Typer(help="Local multi-turn agent (Local LLM + Local MCP Server).")
 
 def normalize_tool_result(result):
@@ -232,9 +235,15 @@ async def run_loop(mcp_url: str, llm_base_url: str, llm_api_key: str, model: str
 def chat(
     ioc: str,
     mcp_url: str = "http://127.0.0.1:8000/mcp",
-    llm_base_url: str = "http://127.0.0.1:11434/v1",
-    llm_api_key: str = "ollama",  # 很多本地兼容服务不校验 key
-    model: str = "qwen3:latest",
+    # 本地Ollama服务地址
+    # llm_base_url: str = "http://127.0.0.1:11434/v1",
+    # llm_api_key: str = "ollama",  # 很多本地兼容服务不校验 key
+    # model: str = "qwen3:latest",
+    
+    # 在线大模型
+    llm_base_url: str = os.getenv("LLM_BASE_URL", "http://127.0.0.1:11434/v1"),
+    llm_api_key: str = os.getenv("LLM_API_KEY", "ollama"),
+    model: str = os.getenv("LLM_MODEL", "qwen3:latest"),
 ):
     """
     Multi-turn judge with Local LLM + Local MCP.
