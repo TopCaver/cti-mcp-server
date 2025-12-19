@@ -44,6 +44,5 @@ def register(mcp):
         Minimal triage for an IOC (IP/domain):
         - basic info
         - DNS (domain) / WHOIS (ip+domain)
-        - external intel sources (VT/OTX...) with enabled/skipped/error status
         """
         return await triage_impl(ioc)
