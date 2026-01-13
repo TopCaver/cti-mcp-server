@@ -4,6 +4,7 @@ from typing import Any
 from cti_mcp_server.tools.net.ioc import detect_ioc_type, basic_info
 from cti_mcp_server.tools.net.dns import nslookup
 from cti_mcp_server.tools.net.whois import whois_lookup
+from cti_mcp_server.tools.tool_wrapper import tool_logged
 
 from cti_mcp_server.tools.status import ok
 
@@ -39,6 +40,7 @@ async def triage_impl(ioc: str) -> dict[str, Any]:
 
 def register(mcp):
     @mcp.tool()
+    @tool_logged("triage")
     async def triage(ioc: str) -> dict:
         """
         Minimal triage for an IOC (IP/domain):

@@ -5,7 +5,7 @@ from typing import Any
 from cti_mcp_server.tools.status import ok, error
 from cti_mcp_server.tools.cti_sources.base import CtiSourceBase
 from cti_mcp_server.tools.cache import cached
-
+from cti_mcp_server.tools.tool_wrapper import tool_logged
 
 class AbuseIPDBSource(CtiSourceBase):
     name = "abuseipdb"
@@ -86,6 +86,7 @@ class AbuseIPDBSource(CtiSourceBase):
             return
 
         @mcp.tool()
+        @tool_logged("abuseipdb_ip_report")
         async def abuseipdb_ip_report(ip: str, max_age_days: int | None = None, verbose: bool | None = None) -> dict:
             """
             AbuseIPDB v2 check endpoint (full JSON).

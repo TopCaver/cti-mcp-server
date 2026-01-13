@@ -5,6 +5,7 @@ from typing import Any
 from cti_mcp_server.tools.status import ok, error
 from cti_mcp_server.tools.cti_sources.base import CtiSourceBase
 from cti_mcp_server.tools.cache import cached
+from cti_mcp_server.tools.tool_wrapper import tool_logged
 
 
 class VirusTotalSource(CtiSourceBase):
@@ -53,6 +54,7 @@ class VirusTotalSource(CtiSourceBase):
             return
 
         @mcp.tool()
+        @tool_logged("vt_ip_report")
         async def vt_ip_report(ip: str) -> dict:
             """
             VirusTotal v3 IP report (full JSON).
@@ -68,6 +70,7 @@ class VirusTotalSource(CtiSourceBase):
             return await self.lookup(ip, "ip")
 
         @mcp.tool()
+        @tool_logged("vt_domain_report")
         async def vt_domain_report(domain: str) -> dict:
             """
             VirusTotal v3 domain report (full JSON).

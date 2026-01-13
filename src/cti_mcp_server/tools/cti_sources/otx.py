@@ -5,6 +5,7 @@ from typing import Any
 from cti_mcp_server.tools.status import ok, error
 from cti_mcp_server.tools.cti_sources.base import CtiSourceBase
 from cti_mcp_server.tools.cache import cached
+from cti_mcp_server.tools.tool_wrapper import tool_logged
 
 
 class OTXSource(CtiSourceBase):
@@ -100,6 +101,7 @@ class OTXSource(CtiSourceBase):
             return
 
         @mcp.tool()
+        @tool_logged("otx_ip_report")
         async def otx_ip_report(ip: str) -> dict:
             """
             AlienVault OTX IPv4 indicator report (general).
@@ -113,6 +115,7 @@ class OTXSource(CtiSourceBase):
             return await self.lookup(ip, "ip")
 
         @mcp.tool()
+        @tool_logged("otx_domain_report")
         async def otx_domain_report(domain: str) -> dict:
             """
             AlienVault OTX domain indicator report (general).

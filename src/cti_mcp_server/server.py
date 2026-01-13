@@ -4,6 +4,11 @@ from cti_mcp_server.tools.registry import register_all
 from dotenv import load_dotenv
 load_dotenv()
 
+from cti_mcp_server.logging_setup import setup_logging
+setup_logging()
+
+
+
 mcp = FastMCP(name="cti-mcp-server")
 register_all(mcp)
 
