@@ -236,7 +236,7 @@ async def run_loop(mcp_url: str, llm_base_url: str, llm_api_key: str, model: str
 @app.command()
 def chat(
     ioc: str,
-    mcp_url: str = "http://127.0.0.1:8000/mcp",
+    mcp_url: str = os.getenv("MCP_SERVER_URL", "http://127.0.0.1:8000/mcp"),
     # 本地Ollama服务地址
     # llm_base_url: str = "http://127.0.0.1:11434/v1",
     # llm_api_key: str = "ollama",  # 很多本地兼容服务不校验 key
