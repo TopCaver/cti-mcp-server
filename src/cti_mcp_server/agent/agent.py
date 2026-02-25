@@ -236,13 +236,9 @@ async def run_loop(mcp_url: str, llm_base_url: str, llm_api_key: str, model: str
 @app.command()
 def chat(
     ioc: str,
+    # MCP 服务器地址，默认为本地
     mcp_url: str = os.getenv("MCP_SERVER_URL", "http://127.0.0.1:8000/mcp"),
-    # 本地Ollama服务地址
-    # llm_base_url: str = "http://127.0.0.1:11434/v1",
-    # llm_api_key: str = "ollama",  # 很多本地兼容服务不校验 key
-    # model: str = "qwen3:latest",
-    
-    # 在线大模型
+    # 大模型 API 地址和参数，默认为 Ollama 本地服务
     llm_base_url: str = os.getenv("LLM_BASE_URL", "http://127.0.0.1:11434/v1"),
     llm_api_key: str = os.getenv("LLM_API_KEY", "ollama"),
     model: str = os.getenv("LLM_MODEL", "qwen3:latest"),
