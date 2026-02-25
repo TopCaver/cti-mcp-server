@@ -1,5 +1,7 @@
 # CTI MCP Server
 
+[中文](README_zh-CN.md) ｜ [En](README.md)
+
 CTI MCP Server 是一个为威胁情报 Agent 封装与暴露多种工具的轻量级 MCP（Message/Tool Call Protocol）服务框架，方便自动化研判、证据查询与集中化集成。
 
 **主要特点**
@@ -27,17 +29,35 @@ uv run cti-mcp-server start
 python -m cti_mcp_server.server start
 ```
 
+自定义 host/port/path 示例：
+
+```bash
+cti-mcp-server start --host 0.0.0.0 --port 8000 --path /mcp
+```
+
 本地验证 Agent 示例（连接本地 MCP 服务）：
 
 ```bash
-cti-agent local 8.8.8.8
+cti-agent 8.8.8.8
 ```
 
-使用 OpenAI 回答接口让模型调用 MCP 工具（需可被 OpenAI 访问的 `server_url` 和设置好 `OPENAI_API_KEY`）：
+使用自定义模型地址 / Key / 模型名（OpenAI 兼容接口）：
 
 ```bash
-OPENAI_API_KEY=your_key_here cti-agent openai 8.8.8.8 https://your-public-server/mcp
+cti-agent 8.8.8.8 \
+	--mcp-url http://127.0.0.1:8000/mcp \
+	--llm-base-url http://127.0.0.1:11434/v1 \
+	--llm-api-key ollama \
+	--model qwen3:latest
 ```
+
+`cti-agent` 命令参数：
+
+- 位置参数：`ioc`（必填），例如 IP 或域名。
+- `--mcp-url`：MCP 服务地址（默认 `http://127.0.0.1:8000/mcp`）。
+- `--llm-base-url`：OpenAI 兼容模型 API 地址。
+- `--llm-api-key`：模型接口的 API Key。
+- `--model`：模型名称（例如 `qwen3:latest`）。
 
 **内置 MCP 工具（示例）**
 

@@ -1,5 +1,7 @@
 # CTI MCP Server
 
+[中文](README_zh-CN.md) ｜ [En](README.md)
+
 CTI MCP Server is a lightweight MCP (Message/Tool Call Protocol) service framework that packages and exposes multiple tools for a Threat Intelligence Agent, enabling automated triage, evidence queries, and centralized integration.
 
 **Key Features**
@@ -27,17 +29,35 @@ uv run cti-mcp-server start
 python -m cti_mcp_server.server start
 ```
 
+Custom host/port/path example:
+
+```bash
+cti-mcp-server start --host 0.0.0.0 --port 8000 --path /mcp
+```
+
 Validate locally with the Agent example (connects to local MCP service):
 
 ```bash
-cti-agent local 8.8.8.8
+cti-agent 8.8.8.8
 ```
 
-Use OpenAI responses to let the model call MCP tools (requires a `server_url` accessible by OpenAI and `OPENAI_API_KEY` set):
+Use custom model endpoint / key / model (OpenAI-compatible API):
 
 ```bash
-OPENAI_API_KEY=your_key_here cti-agent openai 8.8.8.8 https://your-public-server/mcp
+cti-agent 8.8.8.8 \
+	--mcp-url http://127.0.0.1:8000/mcp \
+	--llm-base-url http://127.0.0.1:11434/v1 \
+	--llm-api-key ollama \
+	--model qwen3:latest
 ```
+
+`cti-agent` command arguments:
+
+- Positional argument: `ioc` (required), e.g. IP/domain.
+- `--mcp-url`: MCP service URL (default `http://127.0.0.1:8000/mcp`).
+- `--llm-base-url`: OpenAI-compatible model API base URL.
+- `--llm-api-key`: API key for the model endpoint.
+- `--model`: model name (for example `qwen3:latest`).
 
 **Built-in MCP Tools (Examples)**
 
