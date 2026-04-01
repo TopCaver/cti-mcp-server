@@ -35,6 +35,25 @@ Custom host/port/path example:
 cti-mcp-server start --host 0.0.0.0 --port 8000 --path /mcp
 ```
 
+Enable authentication (recommended for public internet exposure):
+
+```bash
+export CTI_MCP_AUTH_TOKEN="replace-with-a-long-random-token"
+cti-mcp-server start --host 0.0.0.0 --port 8000 --path /mcp
+```
+
+You can also pass it directly:
+
+```bash
+cti-mcp-server start --auth-token "replace-with-a-long-random-token"
+```
+
+When auth is enabled, clients must send header:
+
+```text
+Authorization: Bearer <your-token>
+```
+
 Validate locally with the Agent example (connects to local MCP service):
 
 ```bash

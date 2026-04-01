@@ -35,6 +35,25 @@ python -m cti_mcp_server.server start
 cti-mcp-server start --host 0.0.0.0 --port 8000 --path /mcp
 ```
 
+开启认证（公网暴露时强烈建议）：
+
+```bash
+export CTI_MCP_AUTH_TOKEN="请替换为高强度随机令牌"
+cti-mcp-server start --host 0.0.0.0 --port 8000 --path /mcp
+```
+
+也可以直接通过参数传入：
+
+```bash
+cti-mcp-server start --auth-token "请替换为高强度随机令牌"
+```
+
+开启认证后，客户端必须携带请求头：
+
+```text
+Authorization: Bearer <your-token>
+```
+
 本地验证 Agent 示例（连接本地 MCP 服务）：
 
 ```bash
@@ -82,4 +101,3 @@ cti-agent 8.8.8.8 \
 
 ---
 感谢使用 CTI MCP Server，若需帮助可在仓库中提 issue。
-)
